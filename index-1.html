@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة إبراهيم جعفر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b2a4a;
+    --paper:#f6f0e2;
+    --paper-card:#fffcf5;
+    --brass:#a9762f;
+    --brass-light:#c99a4d;
+    --charcoal:#2b2620;
+    --line:#ddd0ab;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--charcoal);
+    font-family:'Tajawal','Inter',sans-serif;
+    font-weight:400;
+  }
+
+  [dir="ltr"] body{ font-family:'Inter','Tajawal',sans-serif; }
+
+  h1,h2,h3,.display{
+    font-family:'Amiri','Playfair Display',serif;
+    font-weight:700;
+  }
+  [dir="ltr"] h1,[dir="ltr"] h2,[dir="ltr"] h3,[dir="ltr"] .display{
+    font-family:'Playfair Display','Amiri',serif;
+  }
+
+  header{
+    background:var(--ink);
+    color:var(--paper);
+    padding:1.1rem 2rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:1rem;
+    border-bottom:3px solid var(--brass);
+  }
+
+  .logo{
+    font-family:'Amiri','Playfair Display',serif;
+    font-size:1.5rem;
+    font-weight:700;
+    letter-spacing:.5px;
+  }
+
+  .lang-switch{ display:flex; gap:.4rem; }
+  .lang-switch button{
+    background:transparent;
+    border:1px solid rgba(246,240,226,.4);
+    color:var(--paper);
+    padding:.4rem .9rem;
+    cursor:pointer;
+    border-radius:999px;
+    font-size:.85rem;
+    font-family:inherit;
+    transition:.2s;
+  }
+  .lang-switch button:hover, .lang-switch button.active{
+    background:var(--brass);
+    border-color:var(--brass);
+  }
+
+  .hero{
+    position:relative;
+    text-align:center;
+    padding:5rem 1.5rem 6.5rem;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(201,154,77,.18), transparent 60%),
+      var(--ink);
+    color:var(--paper);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(246,240,226,.04) 0 1px, transparent 1px 48px);
+    pointer-events:none;
+  }
+  .hero-eyebrow{
+    display:inline-block;
+    font-size:.8rem;
+    letter-spacing:.15em;
+    color:var(--brass-light);
+    border:1px solid rgba(201,154,77,.5);
+    padding:.3rem 1rem;
+    border-radius:999px;
+    margin-bottom:1.5rem;
+  }
+  .hero h1{
+    font-size:clamp(2.2rem,5vw,3.4rem);
+    margin:0 0 .8rem;
+  }
+  .hero p{
+    font-size:1.15rem;
+    color:rgba(246,240,226,.85);
+    max-width:34rem;
+    margin:0 auto;
+  }
+
+  /* decorative open book under hero */
+  .hero-book{
+    margin:3rem auto 0;
+    width:min(420px,80vw);
+    height:60px;
+    position:relative;
+  }
+  .hero-book .page{
+    position:absolute; top:0; width:50%; height:100%;
+    background:linear-gradient(180deg,var(--paper-card),var(--paper));
+    border-top:3px solid var(--brass-light);
+  }
+  .hero-book .page.left{ left:0; border-radius:6px 0 0 4px; transform-origin:right center; }
+  .hero-book .page.right{ right:0; border-radius:0 6px 4px 0; transform-origin:left center; }
+  .hero-book .spine{
+    position:absolute; left:50%; top:-4px; transform:translateX(-50%);
+    width:6px; height:calc(100% + 4px); background:var(--brass);
+    border-radius:2px;
+  }
+
+  .container{
+    max-width:1100px;
+    margin:-3rem auto 3rem;
+    padding:0 1.5rem;
+    position:relative;
+    z-index:2;
+  }
+
+  .section-heading{
+    text-align:center;
+    margin:4rem 0 2.5rem;
+  }
+  .section-heading h2{
+    font-size:1.9rem;
+    color:var(--ink);
+    margin:0 0 .5rem;
+  }
+  .section-heading .rule{
+    width:60px; height:2px; background:var(--brass);
+    margin:0 auto;
+  }
+
+  .books-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:2.2rem;
+  }
+
+  .book-card{
+    background:var(--paper-card);
+    border-radius:6px;
+    box-shadow:0 12px 30px -14px rgba(27,42,74,.35);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    border:1px solid var(--line);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .book-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 34px -14px rgba(27,42,74,.45);
+  }
+
+  .book-cover{
+    height:260px;
+    position:relative;
+    background:linear-gradient(135deg,#25396b,var(--ink) 60%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:1.5rem;
+  }
+  .book-cover::before{
+    /* spine highlight, placed on the binding side */
+    content:"";
+    position:absolute;
+    top:0; bottom:0;
+    inset-inline-start:0;
+    width:14px;
+    background:linear-gradient(90deg, rgba(0,0,0,.35), transparent);
+  }
+  .book-cover::after{
+    content:"";
+    position:absolute;
+    top:0; bottom:0;
+    inset-inline-start:14px;
+    width:2px;
+    background:rgba(201,154,77,.6);
+  }
+  .book-cover-title{
+    font-family:'Amiri','Playfair Display',serif;
+    color:var(--paper);
+    font-size:1.4rem;
+    text-align:center;
+    line-height:1.5;
+    border:1px solid rgba(201,154,77,.55);
+    padding:1.4rem 1rem;
+    border-radius:2px;
+  }
+  .book-cover-title small{
+    display:block;
+    font-family:'Tajawal','Inter',sans-serif;
+    font-size:.8rem;
+    color:var(--brass-light);
+    margin-top:.6rem;
+    letter-spacing:.05em;
+  }
+
+  .book-details{
+    padding:1.6rem 1.7rem 1.8rem;
+    display:flex;
+    flex-direction:column;
+    flex-grow:1;
+  }
+  .book-details .author{
+    font-size:.85rem;
+    color:#7a6f5d;
+    margin:0 0 .6rem;
+  }
+  .book-details p.desc{
+    font-size:.95rem;
+    line-height:1.7;
+    color:var(--charcoal);
+    flex-grow:1;
+    margin:0 0 1.2rem;
+  }
+
+  .price-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:1.1rem;
+    padding-top:1rem;
+    border-top:1px dashed var(--line);
+  }
+  .book-price{
+    font-family:'Amiri','Playfair Display',serif;
+    font-size:1.5rem;
+    font-weight:700;
+    color:var(--brass);
+  }
+  .price-label{ font-size:.75rem; color:#9a8d74; }
+
+  .btn{
+    background:var(--ink);
+    color:var(--paper);
+    border:none;
+    padding:.85rem 1.5rem;
+    border-radius:4px;
+    cursor:pointer;
+    width:100%;
+    font-size:1rem;
+    font-family:inherit;
+    letter-spacing:.02em;
+    transition:background .2s ease;
+  }
+  .btn:hover{ background:var(--brass); }
+
+  footer{
+    text-align:center;
+    padding:2.5rem 1rem;
+    color:#8a7f6a;
+    font-size:.85rem;
+    border-top:1px solid var(--line);
+  }
+
+  /* Modal */
+  .modal{
+    display:none;
+    position:fixed; inset:0;
+    background:rgba(27,42,74,.55);
+    justify-content:center;
+    align-items:center;
+    z-index:50;
+    padding:1rem;
+  }
+  .modal-content{
+    background:var(--paper-card);
+    padding:2.2rem 2rem;
+    border-radius:6px;
+    max-width:400px;
+    width:100%;
+    text-align:center;
+    border-top:4px solid var(--brass);
+  }
+  .modal-content h3{ color:var(--ink); margin-top:0; }
+  .modal-content p{ color:#5a5142; line-height:1.6; }
+  .modal-close{
+    background:none; border:none; cursor:pointer;
+    color:#8a7f6a; font-size:.9rem; margin-top:.9rem;
+    text-decoration:underline;
+    font-family:inherit;
+  }
+
+  @media (max-width:640px){
+    header{ padding:1rem; }
+    .hero{ padding:3.5rem 1rem 5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" id="logo-text">مكتبة إبراهيم جعفر</div>
+  <div class="lang-switch">
+    <button onclick="changeLang('ar')" class="active" data-lang="ar">العربية</button>
+    <button onclick="changeLang('fr')" data-lang="fr">Français</button>
+    <button onclick="changeLang('en')" data-lang="en">English</button>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="hero-eyebrow" id="hero-eyebrow">دار نشر رقمية</span>
+  <h1 id="hero-title">اقرأ. تعلّم. تطوّر.</h1>
+  <p id="hero-subtitle">كتب في التطوير الذاتي بقلم إبراهيم جعفر، لمن يبحث عن خطوة عملية نحو نسخة أفضل من نفسه.</p>
+  <div class="hero-book" aria-hidden="true">
+    <div class="spine"></div>
+    <div class="page left"></div>
+    <div class="page right"></div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="section-heading">
+    <h2 id="section-title">الإصدارات</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="books-grid">
+    <div class="book-card">
+      <div class="book-cover">
+        <div class="book-cover-title" id="book-1-title">
+          كتاب تطوير الذات
+          <small id="book-1-author-tag">Ibrahim Jaafar</small>
+        </div>
+      </div>
+      <div class="book-details">
+        <p class="author" id="book-1-author-line"><b id="author-label">المؤلف:</b> Ibrahim Jaafar</p>
+        <p class="desc" id="book-1-desc">دليل عملي لتحقيق النجاح وتطوير المهارات الشخصية، مبني على خطوات واضحة يمكن تطبيقها من اليوم الأول.</p>
+        <div class="price-row">
+          <div>
+            <div class="price-label" id="price-label">السعر</div>
+            <div class="book-price">$15.00</div>
+          </div>
+        </div>
+        <button class="btn" onclick="openCheckout()" id="btn-buy">شراء الآن</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer id="footer-text">© 2026 Ibrahim Jaafar Books</footer>
+
+<div class="modal" id="checkout-modal">
+  <div class="modal-content">
+    <h3 id="modal-title">إتمام الشراء</h3>
+    <p id="modal-desc">سيتم التوجيه إلى بوابة الدفع الآمنة عند ربطها.</p>
+    <button class="btn" onclick="simulateSuccess()" id="btn-pay">دفع تجريبي / تحميل PDF</button>
+    <br>
+    <button class="modal-close" onclick="closeModal()" id="btn-close">إغلاق</button>
+  </div>
+</div>
+
+<script>
+  const translations = {
+    ar: {
+      dir:'rtl', lang:'ar',
+      logo:'مكتبة إبراهيم جعفر',
+      eyebrow:'دار نشر رقمية',
+      heroTitle:'اقرأ. تعلّم. تطوّر.',
+      heroSubtitle:'كتب في التطوير الذاتي بقلم إبراهيم جعفر، لمن يبحث عن خطوة عملية نحو نسخة أفضل من نفسه.',
+      sectionTitle:'الإصدارات',
+      book1Title:'كتاب تطوير الذات',
+      authorLabel:'المؤلف:',
+      book1Desc:'دليل عملي لتحقيق النجاح وتطوير المهارات الشخصية، مبني على خطوات واضحة يمكن تطبيقها من اليوم الأول.',
+      priceLabel:'السعر',
+      buyBtn:'شراء الآن',
+      modalTitle:'إتمام الشراء',
+      modalDesc:'سيتم التوجيه إلى بوابة الدفع الآمنة عند ربطها.',
+      payBtn:'دفع تجريبي / تحميل PDF',
+      closeBtn:'إغلاق',
+      footer:'© 2026 مكتبة إبراهيم جعفر',
+      successMsg:'تمت العملية بنجاح! يمكن الآن توجيه المستخدم لرابط تحميل الملف مباشرة.'
+    },
+    fr: {
+      dir:'ltr', lang:'fr',
+      logo:'Ibrahim Jaafar Books',
+      eyebrow:'Maison d\u2019édition numérique',
+      heroTitle:'Lisez. Apprenez. Évoluez.',
+      heroSubtitle:'Des livres de développement personnel par Ibrahim Jaafar, pour qui cherche une étape concrète vers une meilleure version de soi.',
+      sectionTitle:'Ouvrages disponibles',
+      book1Title:'Livre de Développement Personnel',
+      authorLabel:'Auteur :',
+      book1Desc:'Un guide pratique pour réussir et développer ses compétences personnelles, avec des étapes claires applicables dès le premier jour.',
+      priceLabel:'Prix',
+      buyBtn:'Acheter',
+      modalTitle:'Finaliser l\u2019achat',
+      modalDesc:'Vous serez redirigé vers une passerelle de paiement sécurisée une fois configurée.',
+      payBtn:'Paiement test / Télécharger le PDF',
+      closeBtn:'Fermer',
+      footer:'© 2026 Ibrahim Jaafar Books',
+      successMsg:'Achat réussi ! L\u2019utilisateur peut maintenant être redirigé vers le lien de téléchargement du fichier.'
+    },
+    en: {
+      dir:'ltr', lang:'en',
+      logo:'Ibrahim Jaafar Books',
+      eyebrow:'Digital Publishing House',
+      heroTitle:'Read. Learn. Grow.',
+      heroSubtitle:'Personal development books by Ibrahim Jaafar, for anyone looking for a practical step toward a better version of themselves.',
+      sectionTitle:'Available Titles',
+      book1Title:'Personal Development Book',
+      authorLabel:'Author:',
+      book1Desc:'A practical guide to achieving success and developing personal skills, built on clear steps you can apply from day one.',
+      priceLabel:'Price',
+      buyBtn:'Buy Now',
+      modalTitle:'Checkout',
+      modalDesc:'You will be redirected to a secure payment gateway once it is connected.',
+      payBtn:'Demo Payment / Download PDF',
+      closeBtn:'Close',
+      footer:'© 2026 Ibrahim Jaafar Books',
+      successMsg:'Purchase successful! The user can now be redirected straight to the file download link.'
+    }
+  };
+
+  function changeLang(lang){
+    const d = translations[lang];
+    document.documentElement.dir = d.dir;
+    document.documentElement.lang = d.lang;
+
+    document.getElementById('logo-text').innerText = d.logo;
+    document.getElementById('hero-eyebrow').innerText = d.eyebrow;
+    document.getElementById('hero-title').innerText = d.heroTitle;
+    document.getElementById('hero-subtitle').innerText = d.heroSubtitle;
+    document.getElementById('section-title').innerText = d.sectionTitle;
+    document.getElementById('book-1-title').childNodes[0].nodeValue = d.book1Title + '\n';
+    document.getElementById('book-1-author-tag').innerText = 'Ibrahim Jaafar';
+    document.getElementById('author-label').innerText = d.authorLabel;
+    document.getElementById('book-1-desc').innerText = d.book1Desc;
+    document.getElementById('price-label').innerText = d.priceLabel;
+    document.getElementById('btn-buy').innerText = d.buyBtn;
+    document.getElementById('modal-title').innerText = d.modalTitle;
+    document.getElementById('modal-desc').innerText = d.modalDesc;
+    document.getElementById('btn-pay').innerText = d.payBtn;
+    document.getElementById('btn-close').innerText = d.closeBtn;
+    document.getElementById('footer-text').innerText = d.footer;
+
+    document.querySelectorAll('.lang-switch button').forEach(b=>{
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+
+    window.__currentLang = lang;
+  }
+
+  function openCheckout(){
+    document.getElementById('checkout-modal').style.display = 'flex';
+  }
+  function closeModal(){
+    document.getElementById('checkout-modal').style.display = 'none';
+  }
+  function simulateSuccess(){
+    const lang = window.__currentLang || 'ar';
+    alert(translations[lang].successMsg);
+    closeModal();
+  }
+
+  window.__currentLang = 'ar';
+</script>
+
+</body>
+</html>
